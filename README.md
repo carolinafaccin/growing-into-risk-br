@@ -84,4 +84,4 @@ The population points are not distributed with this repository; the BrazilPop gr
 
 ## License
 
-Code under the [GNU General Public License v3.0](LICENSE). The bundled Source Code Pro fonts are under the SIL Open Font License (`assets/fonts/OFL.txt`).
+Code under the [GNU General Public License v3.0](LICENSE). The figures use Source Code Pro when it is installed, and DejaVu Sans Mono otherwise.
