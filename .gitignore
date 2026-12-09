@@ -1,0 +1,14 @@
+# Local configuration and environment
+config/config.local.json
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Instruções pessoais do Claude Code (fora do git)
+CLAUDE.local.md
+
+# Data manifest of the local sync tool (names private folders)
+config/dados.json
