@@ -1,4 +1,4 @@
-# GROWING-INTO-RISK-BRAZIL
+# GROWING-INTO-RISK-BR
 
 **Did Brazilian cities grow into the areas most susceptible to floods and landslides?** A reproducible analysis of how many people lived in the high-susceptibility areas of the Brazilian Geological Survey (SGB) maps in the 2010 and 2022 censuses, in every municipality with a map.
 
@@ -60,12 +60,12 @@ pytest
 | Key | Purpose |
 |---|---|
 | `sources_dir` | Shared raw-data catalog. Reads the harmonized SGB base from `faccin_zenodo/cartas-suscetibilidade-sgb/` (the files of the Zenodo record: `suscetibilidade_<tema>_<UF>.parquet`, `municipios.csv` and `malha_municipal_ibge_2024.parquet`) |
-| `outputs_dir` | Outputs go to `outputs_dir/growing-into-risk-brazil/`: `tables/` and `figures/` |
+| `outputs_dir` | Outputs go to `outputs_dir/growing-into-risk-br/`: `tables/` and `figures/` |
 | `population_dir` | Population points, one folder per census year: `<year>/pontos_uf=<IBGE state code>.parquet` with `lon`, `lat` (SIRGAS 2000) and `w_pes` (residents) |
 
 The population points are not distributed with this repository; the BrazilPop grids built from them are on Zenodo. Only aggregated results, by municipality, are published here.
 
-## Outputs (`outputs_dir/growing-into-risk-brazil`)
+## Outputs (`outputs_dir/growing-into-risk-br`)
 
 | File | Content |
 |---|---|

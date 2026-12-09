@@ -1,7 +1,7 @@
 """Paths, read from config/config.local.json (gitignored), like the other repositories.
 
 - sources_dir      shared raw-data catalog: the harmonized SGB susceptibility maps
-- outputs_dir      shared outputs: this project's outputs go to outputs_dir/growing-into-risk-brazil
+- outputs_dir      shared outputs: this project's outputs go to outputs_dir/growing-into-risk-br
 - population_dir   population points, one folder per census year (<year>/pontos_uf=<IBGE state code>.parquet,
                    columns lon, lat, w_pes; SIRGAS 2000): the census population placed on the census addresses
 """
@@ -39,7 +39,7 @@ def load():
     sources_dir, outputs_dir = Path(cfg["sources_dir"]), Path(cfg["outputs_dir"])
     sgb = sources_dir / "faccin_zenodo" / "cartas-suscetibilidade-sgb"
     pop = Path(cfg["population_dir"])
-    out = outputs_dir / "growing-into-risk-brazil"
+    out = outputs_dir / "growing-into-risk-br"
     for sub in ("tables", "figures"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     return sgb, pop, out

@@ -131,17 +131,22 @@ def inside_outside(w, out, min_people=1_000):
     g = g[g.pop_2010 >= min_people]
     code = w.drop_duplicates("sigla_uf").set_index("sigla_uf").cd_mun.str[0]
     ufs = sorted(set(g.sigla_uf) - {"All"}, key=lambda u: (code[u], u))
-    rows = ["All"] + ufs
+    # rows top to bottom: the total, then each region as a header followed by its states
+    rows = [("All", "All mapped municipalities")]
+    for reg in sorted({code[u] for u in ufs}):
+        rows.append((None, REGIONS[reg]))
+        rows += [(u, u) for u in ufs if code[u] == reg]
     W, H = 9.5, HEAD + FOOT + 1.25 + 0.26 * len(rows)
     fig, axes = plt.subplots(1, 2, figsize=(W, H), sharey=True)
     fig.subplots_adjust(left=0.2, right=0.97, top=1 - (HEAD + 0.45) / H, bottom=(FOOT + 0.7) / H, wspace=0.12)
     lo = min(g.inside.min(), g.outside.min(), -10)
     hi = max(g.inside.max(), g.outside.max(), 10)
+    n = len(rows)
     for ax, (p, label) in zip(axes, PROCESSES.items()):
         d = g[g.process == p].set_index("sigla_uf")
-        for i, u in enumerate(rows):
-            y = len(rows) - 1 - i
-            if u not in d.index:
+        for i, (u, _) in enumerate(rows):
+            y = n - 1 - i
+            if u is None or u not in d.index:
                 continue
             r = d.loc[u]
             ax.plot([r.outside, r.inside], [y, y], color=style.GREY, lw=2.5, zorder=1)
@@ -154,12 +159,15 @@ def inside_outside(w, out, min_people=1_000):
         ax.grid(axis="y", visible=False)
         ax.tick_params(axis="y", length=0)
         ax.spines["left"].set_visible(False)
-        ax.axhspan(len(rows) - 1.5, len(rows) - 0.5, color=style.CREAM, zorder=0)
-    axes[0].set_yticks(range(len(rows)))
-    labels = [("All mapped municipalities" if u == "All" else f"{u} · {REGIONS[code[u]]}") for u in rows][::-1]
-    axes[0].set_yticklabels(labels, fontsize=8.5)
-    axes[0].get_yticklabels()[-1].set_fontweight("semibold")
-    axes[0].set_ylim(-0.6, len(rows) - 0.4)
+        ax.axhspan(n - 1.5, n - 0.5, color=style.CREAM, zorder=0)
+    axes[0].set_yticks(range(n))
+    axes[0].set_yticklabels([t for _, t in rows][::-1], fontsize=8.5)
+    for tick, (u, _) in zip(axes[0].get_yticklabels(), rows[::-1]):
+        if u in ("All", None):
+            tick.set_fontweight("semibold")
+        if u is None:
+            tick.set_color(style.INK)
+    axes[0].set_ylim(-0.6, n - 0.4)
     fig.supxlabel("Population change, 2010–2022", fontsize=9, color=style.MUTED, y=(FOOT + 0.1) / H)
     _legend(fig, [Line2D([], [], marker="o", ls="", color=FASTER, markersize=7, label="Inside high-susceptibility areas"),
                   Line2D([], [], marker="o", ls="", color=style.SAGE_D, markersize=7, label="Rest of the municipality")],

@@ -5,7 +5,7 @@ from .brand import *  # noqa: F401,F403  colors, data palettes, header, scalebar
 from .config import ROOT
 
 SOURCE = "Source: SGB susceptibility maps (harmonized); IBGE censuses 2010 and 2022 and CNEFE addresses. Own calculations."
-REPO = "github.com/carolinafaccin/growing-into-risk-brazil"
+REPO = "github.com/carolinafaccin/growing-into-risk-br"
 
 
 def setup():

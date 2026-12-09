@@ -1,4 +1,4 @@
-"""growing-into-risk-brazil: SGB susceptibility maps + population points -> tables and figures.
+"""growing-into-risk-br: SGB susceptibility maps + population points -> tables and figures.
 
     python pipeline.py                     # everything
     python pipeline.py --only tables       # population in high-susceptibility areas, by municipality
@@ -6,7 +6,7 @@
     python pipeline.py --uf RS SC          # only some states (tables)
 
 Inputs come from sources_dir and outputs_dir, set in config/config.local.json; outputs go to
-outputs_dir/growing-into-risk-brazil. The README figures are copied to docs/img.
+outputs_dir/growing-into-risk-br. The README figures are copied to docs/img.
 """
 import argparse
 import shutil
