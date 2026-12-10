@@ -19,9 +19,15 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent))
 
-from growing import cases, config, exposure, figures, report  # noqa: E402
+from src import config  # noqa: E402
+from src.analysis import exposure  # noqa: E402
+from src.analysis.summary import summary  # noqa: E402
+from src.cases import report  # noqa: E402
+from src.cases.definitions import CASES  # noqa: E402
+from src.cases.run import run as run_cases  # noqa: E402
+from src.figures import national, style  # noqa: E402
 
 README_FIGURES = ["map_change", "top_municipalities", "inside_outside"]
 
@@ -49,39 +55,25 @@ def run_tables(sgb, pop, out, ufs):
     print(summary(w).to_string(index=False))
 
 
-def summary(w):
-    """National totals by process."""
-    rows = []
-    for p, g in w.groupby("process"):
-        g = g.dropna(subset=["mun_pop_2010", "mun_pop_2022"])
-        h10, h22, m10, m22 = g.pop_2010.sum(), g.pop_2022.sum(), g.mun_pop_2010.sum(), g.mun_pop_2022.sum()
-        faster = (g.change_pct > g.change_outside_pct).sum()
-        rows.append({"process": p, "municipalities": len(g), "high_2010": round(h10), "high_2022": round(h22),
-                     "high_change_pct": round((h22 / h10 - 1) * 100, 1),
-                     "outside_change_pct": round(((m22 - h22) / (m10 - h10) - 1) * 100, 1),
-                     "municipalities_high_grew_faster": int(faster)})
-    return pd.DataFrame(rows)
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="+", choices=["tables", "figures", "cases"], help="run only these steps")
     ap.add_argument("--uf", nargs="+", help="states to (re)compute in the tables step")
-    ap.add_argument("--case", nargs="+", choices=list(cases.CASES), help="cases to (re)compute in the cases step")
+    ap.add_argument("--case", nargs="+", choices=list(CASES), help="cases to (re)compute in the cases step")
     a = ap.parse_args()
     steps = a.only or ["tables", "figures", "cases"]
     sgb, pop, out = config.load()
     if "tables" in steps:
         run_tables(sgb, pop, out, [u.upper() for u in a.uf] if a.uf else None)
     if "figures" in steps:
-        figures.draw_all(sgb, out)
+        national.draw_all(sgb, out)
         img = Path(__file__).parent / "docs" / "img"
         img.mkdir(parents=True, exist_ok=True)
         for name in README_FIGURES:
             shutil.copy(out / "figures" / f"{name}.png", img / f"{name}.png")
     if "cases" in steps:
-        figures.style.setup()
-        results = cases.run(sgb, config.sources_dir(), pop, out, a.case)
+        style.setup()
+        results = run_cases(sgb, config.sources_dir(), pop, out, a.case)
         img = Path(__file__).parent / "docs" / "img"
         img.mkdir(parents=True, exist_ok=True)
         for slug in results:

@@ -1,4 +1,5 @@
-"""Figures in the project's visual identity (brand palette, Source Code Pro)."""
+"""National figures, in the project's visual identity (brand palette, Source Code Pro): the map of change by
+municipality, the municipalities with the most people in high-susceptibility areas and the growth by state."""
 import geopandas as gpd
 import matplotlib.pyplot as plt
 import numpy as np
@@ -6,7 +7,8 @@ import pandas as pd
 import shapely
 from matplotlib.lines import Line2D
 
-from . import style
+from src.analysis.summary import growth_by_state
+from src.figures import style
 
 CRS = 5880  # SIRGAS 2000 / Brazil Polyconic, for the national map
 HEAD, FOOT = 1.35, 0.6
@@ -110,19 +112,6 @@ def top_municipalities(w, out, n=10):
                  f"Top {n} by population in high susceptibility areas in 2022; change since 2010.")
     style.footer(fig)
     style.save(fig, out)
-
-
-def growth_by_state(w):
-    """Growth 2010-2022 inside and outside high-susceptibility areas, by state and for all mapped municipalities."""
-    w = w.dropna(subset=["mun_pop_2010", "mun_pop_2022"])
-    cols = ["pop_2010", "pop_2022", "mun_pop_2010", "mun_pop_2022"]
-    g = w.groupby(["process", "sigla_uf"])[cols].sum()
-    tot = w.groupby("process")[cols].sum()
-    tot.index = pd.MultiIndex.from_product([tot.index, ["All"]], names=["process", "sigla_uf"])
-    g = pd.concat([g, tot])
-    g["inside"] = (g.pop_2022 / g.pop_2010 - 1) * 100
-    g["outside"] = ((g.mun_pop_2022 - g.pop_2022) / (g.mun_pop_2010 - g.pop_2010) - 1) * 100
-    return g.reset_index()
 
 
 def inside_outside(w, out, min_people=1_000):

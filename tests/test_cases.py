@@ -1,7 +1,7 @@
 import numpy as np
 import shapely
 
-from growing.cases import hex_index, hex_polygons
+from src.cases.hexagons import hex_index, hex_polygons
 
 
 def test_every_point_falls_in_its_hexagon():

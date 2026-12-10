@@ -5,33 +5,13 @@ inside the municipalities with an SGB map are summed (1) inside the municipal bo
 high-susceptibility polygons of each process. A point inside two overlapping high polygons of
 the same process counts once.
 """
-import geopandas as gpd
 import numpy as np
 import pandas as pd
-import pyarrow.dataset as ds
 import shapely
 
-from .config import HIGH, PROCESSES, THEME, UF_CODES, YEARS
-
-
-def read_points(pop_dir, year, uf, bbox):
-    """Population points of a state inside bbox (lon/lat, SIRGAS 2000): lon, lat, w_pes."""
-    xmin, ymin, xmax, ymax = bbox
-    f = ds.field
-    t = ds.dataset(pop_dir / str(year) / f"pontos_uf={UF_CODES[uf]}.parquet").to_table(
-        columns=["lon", "lat", "w_pes"],
-        filter=(f("lon") >= xmin) & (f("lon") <= xmax) & (f("lat") >= ymin) & (f("lat") <= ymax))
-    return t.to_pandas()
-
-
-def read_high(sgb_dir, uf, process):
-    """High-susceptibility polygons of a process in a state (empty if the state has no such map)."""
-    f = sgb_dir / f"suscetibilidade_{THEME[process]}_{uf}.parquet"
-    if not f.exists():
-        return gpd.GeoDataFrame(columns=["cd_mun", "geometry"], geometry="geometry", crs=4674)
-    g = gpd.read_parquet(f, columns=["cd_mun", "processo", "classe_num", "geometry"],
-                         filters=[("processo", "==", process), ("classe_num", ">=", HIGH)])
-    return g[["cd_mun", "geometry"]].reset_index(drop=True)
+from src.config import PROCESSES, YEARS
+from src.data.population import read_points
+from src.data.sgb import read_high
 
 
 def sum_inside(points, polygons, key):

@@ -2,7 +2,7 @@ import geopandas as gpd
 import pandas as pd
 from shapely.geometry import box
 
-from growing.exposure import sum_inside, wide
+from src.analysis.exposure import sum_inside, wide
 
 
 def test_point_in_overlapping_polygons_counts_once():

@@ -7,7 +7,7 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from . import style
+from src.figures import style
 
 HEAD, FOOT = 1.35, 0.6
 # change in people per hexagon, 2010-2022: decline in greens, growth in oranges, little change in grey

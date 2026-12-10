@@ -2,7 +2,7 @@
 text comes from those tables; rerun `python pipeline.py --only cases` after changing the method."""
 import pandas as pd
 
-from .cases import CASES
+from src.cases.definitions import CASES
 
 PROCESS = {"inundacao": "flood", "movimento_massa": "landslide"}
 

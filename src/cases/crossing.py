@@ -5,97 +5,18 @@ of the city), keeping apart the people inside the high-susceptibility polygons o
 with an observed flood extent, the 2022 points are also crossed with the extent and with every susceptibility
 class of the flood map, in the municipality and in every mapped municipality of the state the extent touches.
 """
-from dataclasses import dataclass
-
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-import pyogrio
 import shapely
 
-from .config import PROCESSES, THEME, YEARS
-from .exposure import read_points
+from src.cases.hexagons import hex_index, hex_polygons
+from src.config import PROCESSES, YEARS
+from src.data.context import read_flood
+from src.data.population import points_in
+from src.data.sgb import read_classes
 
-# Possantti et al. (2024), database of the May 2024 flood in the Guaíba hydrographic region (v1.4, January 2025)
-FLOOD_2024 = "possantti/cheias_rhguaiba_2024/v1.4/t0/cheias_rhguaiba_2024_db_v14.gpkg"
-FLOOD_2024_LAYER = "rhguaiba_planet-skysat_inundacao_obs_20240506"   # Planet and SkySat, 6 May 2024, whole region
 CLASSES = {4: "high", 3: "medium", 2: "low", 0: "not classed"}        # classe_num of the SGB maps; 0: outside
-
-
-@dataclass
-class Case:
-    slug: str
-    uf: str
-    state: str
-    cd_mun: str
-    city: str
-    process: str              # inundacao or movimento_massa
-    hex_m: float = 400        # hexagon circumradius, metres
-    zoom: str = "municipality"  # "municipality" or "urban": the map frames the populated part of the municipality
-    flood: bool = False       # cross with the observed May 2024 flood extent
-    title: str = ""
-
-
-CASES = {c.slug: c for c in [
-    Case("sc_itajai", "SC", "Santa Catarina", "4208203", "Itajaí", "inundacao", hex_m=350,
-         title="Itajaí: a city growing on its floodplain"),
-    Case("rs_porto_alegre", "RS", "Rio Grande do Sul", "4314902", "Porto Alegre", "inundacao", hex_m=400,
-         flood=True, title="Porto Alegre: the flood map and the May 2024 flood"),
-    Case("rj_petropolis", "RJ", "Rio de Janeiro", "3303906", "Petrópolis", "movimento_massa", hex_m=300,
-         zoom="urban", title="Petrópolis: holding on to the slopes"),
-    Case("am_manaus", "AM", "Amazonas", "1302603", "Manaus", "movimento_massa", hex_m=400, zoom="urban",
-         title="Manaus: new neighborhoods on landslide-prone ground"),
-]}
-
-
-# --- hexagons (pointy top), in projected metres -------------------------------------------------------------
-def hex_index(x, y, size):
-    """Axial coordinates (q, r) of the hexagon of circumradius `size` that contains each point."""
-    q = (np.sqrt(3) / 3 * x - y / 3) / size
-    r = (2 / 3 * y) / size
-    s = -q - r
-    rq, rr, rs = np.round(q), np.round(r), np.round(s)
-    dq, dr, ds = np.abs(rq - q), np.abs(rr - r), np.abs(rs - s)
-    fix_q = (dq > dr) & (dq > ds)
-    fix_r = ~fix_q & (dr > ds)
-    rq = np.where(fix_q, -rr - rs, rq)
-    rr = np.where(fix_r, -rq - rs, rr)
-    return rq.astype(np.int64), rr.astype(np.int64)
-
-
-def hex_polygons(q, r, size):
-    cx = size * (np.sqrt(3) * q + np.sqrt(3) / 2 * r)
-    cy = size * 1.5 * r
-    ang = np.deg2rad(30 + 60 * np.arange(6))
-    return [shapely.Polygon(np.c_[x + size * np.cos(ang), y + size * np.sin(ang)]) for x, y in zip(cx, cy)]
-
-
-# --- inputs ---------------------------------------------------------------------------------------------------
-def read_classes(sgb_dir, uf, process, cd_mun=None):
-    """Every classed polygon (classe_num 2-4) of a process in a state, or in one municipality."""
-    filters = [("processo", "==", process), ("esquema", "==", "ordinal")]
-    if cd_mun is not None:
-        filters.append(("cd_mun", "==", cd_mun))
-    g = gpd.read_parquet(sgb_dir / f"suscetibilidade_{THEME[process]}_{uf}.parquet",
-                         columns=["cd_mun", "classe_num", "geometry"], filters=filters)
-    return g.reset_index(drop=True)
-
-
-def read_flood(sources_dir, bounds=None):
-    """The observed flood extent of 6 May 2024 (SIRGAS 2000 lon/lat, 2D), optionally cut to a lon/lat box."""
-    g = pyogrio.read_dataframe(sources_dir / FLOOD_2024, layer=FLOOD_2024_LAYER)
-    g = g.set_geometry(shapely.force_2d(g.geometry.values)).to_crs(4674)
-    g = g[g.geometry.notna() & ~g.geometry.is_empty]
-    if bounds is not None:
-        g = g[g.intersects(shapely.box(*bounds))]
-    return g[["geometry"]].reset_index(drop=True)
-
-
-def points_in(pop_dir, year, uf, geom):
-    """Population points of a year inside a polygon (lon/lat)."""
-    pts = read_points(pop_dir, year, uf, geom.bounds)
-    shapely.prepare(geom)
-    return pts[shapely.contains_xy(geom, pts.lon.to_numpy(), pts.lat.to_numpy())].reset_index(drop=True)
 
 
 def flag_within(pts, polygons):
@@ -118,7 +39,6 @@ def max_class(pts, polygons):
     return out
 
 
-# --- the case -------------------------------------------------------------------------------------------------
 def municipality(case, sgb_dir, sources_dir, pop_dir, boundaries):
     """Hexagons of the municipality: people in 2010 and 2022 (all and inside high susceptibility) and, for a flood
     case, the 2022 people by susceptibility class and flooded or not. Returns (hexes, points_2022, crs)."""
@@ -208,37 +128,3 @@ def state_flood(case, sgb_dir, sources_dir, pop_dir, boundaries, municipalities)
         p["cd_mun"] = cd
         parts.append(p)
     return pd.concat(parts, ignore_index=True), mun
-
-
-# --- the step ---------------------------------------------------------------------------------------------------
-def run(sgb_dir, sources_dir, pop_dir, out, slugs=None):
-    """Tables and maps of every case (or of `slugs`). Returns {slug: results} for the report."""
-    from . import case_figures
-
-    municipalities = pd.read_csv(sgb_dir / "municipios.csv", dtype=str, encoding="utf-8")
-    boundaries = gpd.read_parquet(sgb_dir / "malha_municipal_ibge_2024.parquet")[["cd_mun", "geometry"]].to_crs(4674)
-    w = pd.read_csv(out / "tables" / "population_high_susceptibility.csv", dtype={"cd_mun": str}, encoding="utf-8")
-    tables = out / "tables" / "cases"
-    tables.mkdir(parents=True, exist_ok=True)
-    results = {}
-    for slug in slugs or CASES:
-        case = CASES[slug]
-        hexes, p22, crs, classes, flood = municipality(case, sgb_dir, sources_dir, pop_dir, boundaries)
-        r = {"case": case, "municipality": municipality_table(case, w)}
-        r["state"], r["top"] = state_table(case, w)
-        r["hex_grew"] = int(((hexes.pop_2022 - hexes.pop_2010) > 20).sum())
-        r["hex_high_grew"] = int(((hexes.high_2022 - hexes.high_2010) > 20).sum())
-        if case.flood:
-            pts, mun = state_flood(case, sgb_dir, sources_dir, pop_dir, boundaries, municipalities)
-            r["flood"] = pd.concat([flood_crossing(p22, case.city), flood_crossing(pts, f"{len(mun)} mapped municipalities of {case.uf} reached by the flood")],
-                                   ignore_index=True)
-            r["flood"].round(2).to_csv(tables / f"{slug}_flood_2024.csv", index=False, encoding="utf-8")
-        r["municipality"].round(2).to_csv(tables / f"{slug}_municipality.csv", index=False, encoding="utf-8")
-        r["state"].round(2).to_csv(tables / f"{slug}_state.csv", index=False, encoding="utf-8")
-        r["top"].round(2).to_csv(tables / f"{slug}_state_top5.csv", index=False, encoding="utf-8")
-        hexes.drop(columns=["q", "r"]).to_parquet(tables / f"{slug}_hexagons.parquet")
-        boundary = boundaries[boundaries.cd_mun == case.cd_mun]
-        case_figures.draw(case, hexes, boundary, classes, flood, out / "figures" / f"case_{slug}.png")
-        results[slug] = r
-        print(f"{slug}: ok")
-    return results

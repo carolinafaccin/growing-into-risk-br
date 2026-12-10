@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 
 # processes mapped with ordinal classes (high, medium, low) in the SGB maps
 PROCESSES = {"inundacao": "flood", "movimento_massa": "landslide"}

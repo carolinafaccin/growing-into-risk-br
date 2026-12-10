@@ -65,6 +65,16 @@ python pipeline.py --only cases        # the four case studies and docs/cases.md
 pytest
 ```
 
+The code in `src/` is split by what it does:
+
+| Folder | Content |
+|---|---|
+| `src/config.py` | Paths (from `config/config.local.json`) and the constants of the method: processes, high class, census years |
+| `src/data/` | Readers: SGB susceptibility polygons (`sgb.py`), population points (`population.py`) and the May 2024 flood (`context.py`) |
+| `src/analysis/` | The overlay by municipality (`exposure.py`) and the national and state totals (`summary.py`) |
+| `src/figures/` | The visual identity (`brand.py`, `style.py`), the national figures (`national.py`) and the case maps (`case_maps.py`) |
+| `src/cases/` | The four case studies: their settings (`definitions.py`), the hexagon grid (`hexagons.py`), the crossings inside the city (`crossing.py`), the step that writes their tables and maps (`run.py`) and `docs/cases.md` (`report.py`) |
+
 `config/config.local.json` (gitignored) sets three folders:
 
 | Key | Purpose |
