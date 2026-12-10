@@ -2,8 +2,8 @@
 
 - sources_dir      shared raw-data catalog: the harmonized SGB susceptibility maps
 - outputs_dir      shared outputs: this project's outputs go to outputs_dir/growing-into-risk-br
-- population_dir   population points, one folder per census year (<year>/pontos_uf=<IBGE state code>.parquet,
-                   columns lon, lat, w_pes; SIRGAS 2000): the census population placed on the census addresses
+- population_dir   population points, one folder per census year (<year>/points_uf=<IBGE state code>.parquet,
+                   columns lon, lat, w_people; SIRGAS 2000): the census population placed on the census addresses
 """
 import json
 import sys

@@ -15,14 +15,14 @@ from src.data.sgb import read_high
 
 
 def sum_inside(points, polygons, key):
-    """Sum of points.w_pes inside each polygon group `key`, counting a point once per group."""
+    """Sum of points.w_people inside each polygon group `key`, counting a point once per group."""
     if len(polygons) == 0 or len(points) == 0:
         return pd.Series(dtype=float)
     tree = shapely.STRtree(polygons.geometry.values)
     geoms = shapely.points(points.lon.to_numpy(), points.lat.to_numpy())
     ip, ig = tree.query(geoms, predicate="within")
     pairs = pd.DataFrame({"p": ip, "k": polygons[key].to_numpy()[ig]}).drop_duplicates()
-    return pd.Series(points.w_pes.to_numpy()[pairs.p], index=pairs.k).groupby(level=0).sum()
+    return pd.Series(points.w_people.to_numpy()[pairs.p], index=pairs.k).groupby(level=0).sum()
 
 
 def state(sgb_dir, pop_dir, uf, municipalities, boundaries):
@@ -43,7 +43,7 @@ def state(sgb_dir, pop_dir, uf, municipalities, boundaries):
             box = (lon >= xmin) & (lon <= xmax) & (lat >= ymin) & (lat <= ymax)
             shapely.prepare(geom)
             sub = pts[box][shapely.contains_xy(geom, lon[box], lat[box])]
-            rows.append({"cd_mun": cd, "year": year, "process": "total", "population": sub.w_pes.sum()})
+            rows.append({"cd_mun": cd, "year": year, "process": "total", "population": sub.w_people.sum()})
             for p, g in high.items():
                 s = sum_inside(sub, g[g.cd_mun == cd], "cd_mun")
                 if len(s):

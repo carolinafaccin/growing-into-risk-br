@@ -59,9 +59,9 @@ def municipality(case, sgb_dir, sources_dir, pop_dir, boundaries):
     pts = pd.concat(frames, ignore_index=True)
     xy = gpd.GeoSeries(gpd.points_from_xy(pts.lon, pts.lat), crs=4674).to_crs(crs)
     pts["q"], pts["r"] = hex_index(xy.x.to_numpy(), xy.y.to_numpy(), case.hex_m)
-    pts["w_high"] = pts.w_pes * pts.high
-    h = pts.pivot_table(index=["q", "r"], columns="year", values=["w_pes", "w_high"], aggfunc="sum", fill_value=0)
-    h.columns = [f"{'pop' if a == 'w_pes' else 'high'}_{y}" for a, y in h.columns]
+    pts["w_high"] = pts.w_people * pts.high
+    h = pts.pivot_table(index=["q", "r"], columns="year", values=["w_people", "w_high"], aggfunc="sum", fill_value=0)
+    h.columns = [f"{'pop' if a == 'w_people' else 'high'}_{y}" for a, y in h.columns]
     h = h.reset_index()
     hexes = gpd.GeoDataFrame(h, geometry=hex_polygons(h.q.to_numpy(), h.r.to_numpy(), case.hex_m), crs=crs)
     p22 = pts[pts.year == 2022].drop(columns=["year"])
@@ -97,7 +97,7 @@ def state_table(case, w):
 
 def flood_crossing(pts, label):
     """People in 2022 by flood susceptibility class and whether the May 2024 flood reached them."""
-    t = pts.assign(cls=pts.cls.map(CLASSES)).pivot_table(index="cls", columns="flooded", values="w_pes",
+    t = pts.assign(cls=pts.cls.map(CLASSES)).pivot_table(index="cls", columns="flooded", values="w_people",
                                                          aggfunc="sum", fill_value=0)
     t = t.reindex(list(CLASSES.values()), fill_value=0).rename(columns={False: "not_flooded", True: "flooded"})
     for c in ("flooded", "not_flooded"):

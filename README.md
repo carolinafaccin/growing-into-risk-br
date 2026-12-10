@@ -85,7 +85,7 @@ The code in `src/` is split by what it does:
 |---|---|
 | `sources_dir` | Shared raw-data catalog. Reads the harmonized SGB base from `faccin_zenodo/cartas-suscetibilidade-sgb/` (the files of the Zenodo record: `suscetibilidade_<tema>_<UF>.parquet`, `municipios.csv` and `malha_municipal_ibge_2024.parquet`), for the Porto Alegre case the May 2024 flood database from `possantti/cheias_rhguaiba_2024/v1.4/t0/` and, for the case maps, the IBGE water bodies and islands from `ibge/hidrografia/2017/t0/` (`hid_trecho_massa_dagua_a.shp`, `hid_ilha_a.shp`) |
 | `outputs_dir` | Outputs go to `outputs_dir/growing-into-risk-br/`: `tables/` and `figures/` |
-| `population_dir` | Population points, one folder per census year: `<year>/pontos_uf=<IBGE state code>.parquet` with `lon`, `lat` (SIRGAS 2000) and `w_pes` (residents) |
+| `population_dir` | Population points, one folder per census year: `<year>/points_uf=<IBGE state code>.parquet` with `lon`, `lat` (SIRGAS 2000) and `w_people` (residents) |
 
 The population points are not distributed with this repository; the BrazilPop grids built from them are on Zenodo. Only aggregated results, by municipality, are published here.
 

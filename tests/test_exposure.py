@@ -6,7 +6,7 @@ from src.analysis.exposure import sum_inside, wide
 
 
 def test_point_in_overlapping_polygons_counts_once():
-    pts = pd.DataFrame({"lon": [0.5, 0.5, 5.0], "lat": [0.5, 0.5, 5.0], "w_pes": [2.0, 3.0, 7.0]})
+    pts = pd.DataFrame({"lon": [0.5, 0.5, 5.0], "lat": [0.5, 0.5, 5.0], "w_people": [2.0, 3.0, 7.0]})
     polys = gpd.GeoDataFrame({"cd_mun": ["A", "A", "B"]}, geometry=[box(0, 0, 1, 1), box(0, 0, 2, 2), box(4, 4, 6, 6)])
     s = sum_inside(pts, polys, "cd_mun")
     assert s["A"] == 5.0 and s["B"] == 7.0
