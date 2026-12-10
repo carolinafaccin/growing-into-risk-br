@@ -4,6 +4,7 @@ import pandas as pd
 
 from src.cases.crossing import flood_crossing, municipality, municipality_table, state_flood, state_table
 from src.cases.definitions import CASES
+from src.data.context import read_water
 from src.figures import case_maps
 
 
@@ -32,7 +33,9 @@ def run(sgb_dir, sources_dir, pop_dir, out, slugs=None):
         r["top"].round(2).to_csv(tables / f"{slug}_state_top5.csv", index=False, encoding="utf-8")
         hexes.drop(columns=["q", "r"]).to_parquet(tables / f"{slug}_hexagons.parquet")
         boundary = boundaries[boundaries.cd_mun == case.cd_mun]
-        case_maps.draw(case, hexes, boundary, classes, flood, out / "figures" / f"case_{slug}.png")
+        xmin, ymin, xmax, ymax = boundary.total_bounds
+        water = read_water(sources_dir, (xmin - 0.05, ymin - 0.05, xmax + 0.05, ymax + 0.05))
+        case_maps.draw(case, hexes, boundary, classes, flood, water, out / "figures" / f"case_{slug}.png")
         results[slug] = r
         print(f"{slug}: ok")
     return results

@@ -27,7 +27,7 @@ Four places looked at inside the city, with maps and tables in [docs/cases.md](d
 - **Porto Alegre and the flood of May 2024.** About 29% of Porto Alegre's people lived in high flood susceptibility areas in 2022. The flood observed on 6 May 2024 reached 26% of them, about 101 thousand people, and they were 87% of everyone the flood reached in the city. In the 16 mapped municipalities of Rio Grande do Sul that the flood touched, 78% of the people flooded lived in high flood susceptibility areas: the map pointed to the right places.
 - **Manaus.** Only 2.4% of its people live in high landslide susceptibility areas, but that population grew 65% between 2010 and 2022, against 14% in the rest of the city.
 
-![Two maps of Porto Alegre. Left: change in population from 2010 to 2022 on a hexagon grid, with losses in the north and center and gains in the south and east, and the outline of the high flood susceptibility areas. Right: the flood susceptibility classes, mostly high along the Guaíba and the islands, with the extent of the flood of 6 May 2024 over them](docs/img/case_rs_porto_alegre.png)
+![Two maps of Porto Alegre. Left: change in population from 2010 to 2022 on a hexagon grid, with losses in the north and center and gains in the south and east, the high flood susceptibility areas hatched and the Guaíba filled as water. Right: the flood susceptibility classes, mostly high along the Guaíba and the islands, with the extent of the flood of 6 May 2024 over them](docs/img/case_rs_porto_alegre.png)
 
 ## How it works
 
@@ -70,7 +70,7 @@ The code in `src/` is split by what it does:
 | Folder | Content |
 |---|---|
 | `src/config.py` | Paths (from `config/config.local.json`) and the constants of the method: processes, high class, census years |
-| `src/data/` | Readers: SGB susceptibility polygons (`sgb.py`), population points (`population.py`) and the May 2024 flood (`context.py`) |
+| `src/data/` | Readers: SGB susceptibility polygons (`sgb.py`), population points (`population.py`), the May 2024 flood and the water bodies (`context.py`) |
 | `src/analysis/` | The overlay by municipality (`exposure.py`) and the national and state totals (`summary.py`) |
 | `src/figures/` | The visual identity (`brand.py`, `style.py`), the national figures (`national.py`) and the case maps (`case_maps.py`) |
 | `src/cases/` | The four case studies: their settings (`definitions.py`), the hexagon grid (`hexagons.py`), the crossings inside the city (`crossing.py`), the step that writes their tables and maps (`run.py`) and `docs/cases.md` (`report.py`) |
@@ -79,7 +79,7 @@ The code in `src/` is split by what it does:
 
 | Key | Purpose |
 |---|---|
-| `sources_dir` | Shared raw-data catalog. Reads the harmonized SGB base from `faccin_zenodo/cartas-suscetibilidade-sgb/` (the files of the Zenodo record: `suscetibilidade_<tema>_<UF>.parquet`, `municipios.csv` and `malha_municipal_ibge_2024.parquet`) and, for the Porto Alegre case, the May 2024 flood database from `possantti/cheias_rhguaiba_2024/v1.4/t0/` |
+| `sources_dir` | Shared raw-data catalog. Reads the harmonized SGB base from `faccin_zenodo/cartas-suscetibilidade-sgb/` (the files of the Zenodo record: `suscetibilidade_<tema>_<UF>.parquet`, `municipios.csv` and `malha_municipal_ibge_2024.parquet`), for the Porto Alegre case the May 2024 flood database from `possantti/cheias_rhguaiba_2024/v1.4/t0/` and, for the case maps, the IBGE water bodies and islands from `ibge/hidrografia/2017/t0/` (`hid_trecho_massa_dagua_a.shp`, `hid_ilha_a.shp`) |
 | `outputs_dir` | Outputs go to `outputs_dir/growing-into-risk-br/`: `tables/` and `figures/` |
 | `population_dir` | Population points, one folder per census year: `<year>/pontos_uf=<IBGE state code>.parquet` with `lon`, `lat` (SIRGAS 2000) and `w_pes` (residents) |
 
@@ -103,6 +103,7 @@ The population points are not distributed with this repository; the BrazilPop gr
 - **Population:** IBGE, 2010 and 2022 censuses and the national address register (CNEFE); BrazilPop (Possantti & Faccin, 2026), [doi:10.5281/zenodo.22918300](https://doi.org/10.5281/zenodo.22918300).
 - **Flood of May 2024 (Porto Alegre case):** Possantti, I. et al. (2024), database of the May 2024 flood in the Guaíba hydrographic region, v1.4; layer of the flood observed on 6 May 2024 (Planet and SkySat).
 - **Boundaries:** IBGE, municipal boundaries 2024.
+- **Water bodies and islands (case maps):** IBGE, continuous cartographic base at 1:250,000 (BC250), 2017 version.
 
 ## License
 

@@ -11,8 +11,9 @@ INTRO = """# Case studies
 Four places where the national table points to something worth a closer look: one state and one municipality each,
 with a map of the municipality. A *high-susceptibility area* is the part of a municipality that the SGB map
 classifies as high susceptibility to the process in question (flooding, or landslides and other mass movements).
-The maps show the change in population between 2010 and 2022 on a hexagon grid, with the outline of the
-high-susceptibility areas drawn over it.
+The maps show the change in population between 2010 and 2022 on a hexagon grid, with the high-susceptibility areas
+hatched over it and the water bodies filled. Where a map frames only the built-up part of the municipality, a
+locator map in a corner shows the whole municipality and the area shown.
 
 The tables and the hexagon grids are in `outputs_dir/growing-into-risk-br/tables/cases` after a run of
 `python pipeline.py --only cases`; the figures, in `docs/img`.

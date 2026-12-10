@@ -12,6 +12,7 @@ class Case:
     process: str              # inundacao or movimento_massa
     hex_m: float = 400        # hexagon circumradius, metres
     zoom: str = "municipality"  # "municipality" or "urban": the map frames the populated part of the municipality
+    locator: str = "upper left"  # corner of the locator map, when zoom="urban"
     flood: bool = False       # cross with the observed May 2024 flood extent
     title: str = ""
 
@@ -24,5 +25,6 @@ CASES = {c.slug: c for c in [
     Case("rj_petropolis", "RJ", "Rio de Janeiro", "3303906", "Petrópolis", "movimento_massa", hex_m=300,
          zoom="urban", title="Petrópolis: holding on to the slopes"),
     Case("am_manaus", "AM", "Amazonas", "1302603", "Manaus", "movimento_massa", hex_m=400, zoom="urban",
+         locator="lower left",
          title="Manaus: new neighborhoods on landslide-prone ground"),
 ]}
