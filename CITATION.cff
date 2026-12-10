@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "growing-into-risk-br: population in the high-susceptibility areas of the SGB maps, 2010 and 2022"
+authors:
+  - family-names: Faccin
+    given-names: Carolina
+repository-code: "https://github.com/carolinafaccin/growing-into-risk-br"
+license: GPL-3.0
