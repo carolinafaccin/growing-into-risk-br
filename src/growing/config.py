@@ -29,6 +29,12 @@ def _utf8_console():
             s.reconfigure(encoding="utf-8")
 
 
+def sources_dir():
+    """The shared raw-data catalog (sources_dir in config/config.local.json)."""
+    cfg = json.loads((ROOT / "config" / "config.local.json").read_text(encoding="utf-8"))
+    return Path(cfg["sources_dir"])
+
+
 def load():
     """Return (sgb_dir, pop_dir, out_dir) and create the output folders."""
     _utf8_console()

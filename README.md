@@ -2,15 +2,15 @@
 
 **Did Brazilian cities grow into the areas most susceptible to floods and landslides?** A reproducible analysis of how many people lived in the high-susceptibility areas of the Brazilian Geological Survey (SGB) maps in the 2010 and 2022 censuses, in every municipality with a map.
 
-The SGB has mapped flood and landslide susceptibility in 839 municipalities. This repository crosses those maps with the census population placed on census addresses, for 2010 and 2022, and asks whether the population inside the high-susceptibility areas grew faster or slower than in the rest of the same municipality.
+The SGB has mapped flood and landslide susceptibility in 839 municipalities. This repository crosses those maps with the census population placed on census addresses, for 2010 and 2022, and asks whether the population inside the high-susceptibility areas grew faster or slower than in the rest of the same municipality. A *high-susceptibility area* is the part of a municipality that the SGB map classifies as high susceptibility to flooding or to landslides; it says where the terrain is prone to the process, not where a disaster happened.
 
 ## Key results
 
-- **Overall, no.** In the 833 municipalities with a flood map, 11.3 million people lived in high-susceptibility areas in 2010 and 11.6 million in 2022: +3.1%, against +7.0% in the rest of the same municipalities. For landslides (839 municipalities) the population in high areas fell from 1.30 to 1.27 million (−2.4%), while the rest grew 6.8%.
-- **But a large minority did.** In 204 municipalities the population in high flood areas grew faster than in the rest of the municipality, and in 203 for landslides; in 476 and 396 it declined.
+- **Overall, no.** In the 833 municipalities with a flood map, 11.3 million people lived in high-susceptibility areas in 2010 and 11.6 million in 2022: +3.1%, against +7.0% in the rest of the same municipalities. For landslides (839 municipalities) the population in high-susceptibility areas fell from 1.30 to 1.27 million (−2.4%), while the rest grew 6.8%.
+- **But a large minority did.** In 204 municipalities the population in high flood susceptibility areas grew faster than in the rest of the municipality, and in 203 for landslides; in 476 and 396 it declined.
 - **Where it grew most, in people:** for floods, Itajaí (+59 thousand), Paulista (+37 thousand), Florianópolis (+37 thousand), São Paulo (+33 thousand) and Palhoça (+32 thousand); for landslides, Manaus (+19 thousand, +65% against +14% in the rest of the city), São Paulo (+14 thousand) and Florianópolis (+5 thousand).
-- **Santa Catarina stands out:** it is the only state where the population in high flood areas grew more than 30%, faster than its already fast-growing municipalities. In most other states it grew slower than the rest or declined.
-- **Floods reach far more people than landslides.** About 10% of the population of the mapped municipalities lives in high flood susceptibility areas, against 1.3% in high landslide areas. Rio de Janeiro (940 thousand) and Recife (830 thousand) lead for floods, Salvador (111 thousand) for landslides.
+- **Santa Catarina stands out:** it is the only state where the population in high flood susceptibility areas grew more than 30%, faster than its already fast-growing municipalities. In most other states it grew slower than the rest or declined.
+- **Floods reach far more people than landslides.** About 10% of the population of the mapped municipalities lives in high flood susceptibility areas, against 1.3% in high landslide susceptibility areas. Rio de Janeiro (940 thousand) and Recife (830 thousand) lead for floods, Salvador (111 thousand) for landslides.
 
 ## Figures
 
@@ -19,6 +19,15 @@ The SGB has mapped flood and landslide susceptibility in 839 municipalities. Thi
 ![Dot plot by state of the population change from 2010 to 2022 inside the high-susceptibility areas and in the rest of the municipality, for floods and for landslides. In almost every state the inside dot is to the left of the outside dot; the exceptions for floods are Amazonas, Amapá, Roraima, Pernambuco, Rio de Janeiro, Santa Catarina and the Federal District](docs/img/inside_outside.png)
 
 ![Dumbbell chart of the ten municipalities with the most people in high-susceptibility areas in 2022, with 2010 and 2022 values. Floods: Rio de Janeiro, Recife, Porto Alegre, Duque de Caxias, Fortaleza, Campos dos Goytacazes, São Paulo, Belém, Santos and Jaboatão dos Guararapes. Landslides: Salvador, São Paulo, Rio de Janeiro, Juiz de Fora, Belo Horizonte, Manaus, Nova Friburgo, Blumenau, Petrópolis and Recife; Manaus grew 65%](docs/img/top_municipalities.png)
+
+## Case studies
+
+Four places looked at inside the city, with maps and tables in [docs/cases.md](docs/cases.md): Santa Catarina and Itajaí, Rio Grande do Sul and Porto Alegre, Rio de Janeiro and Petrópolis, Amazonas and Manaus. Two of them:
+
+- **Porto Alegre and the flood of May 2024.** About 29% of Porto Alegre's people lived in high flood susceptibility areas in 2022. The flood observed on 6 May 2024 reached 26% of them, about 101 thousand people, and they were 87% of everyone the flood reached in the city. In the 16 mapped municipalities of Rio Grande do Sul that the flood touched, 78% of the people flooded lived in high flood susceptibility areas: the map pointed to the right places.
+- **Manaus.** Only 2.4% of its people live in high landslide susceptibility areas, but that population grew 65% between 2010 and 2022, against 14% in the rest of the city.
+
+![Two maps of Porto Alegre. Left: change in population from 2010 to 2022 on a hexagon grid, with losses in the north and center and gains in the south and east, and the outline of the high flood susceptibility areas. Right: the flood susceptibility classes, mostly high along the Guaíba and the islands, with the extent of the flood of 6 May 2024 over them](docs/img/case_rs_porto_alegre.png)
 
 ## How it works
 
@@ -31,7 +40,7 @@ flowchart LR
     D --> F["figures (PNG)"]
 ```
 
-1. **Susceptibility.** The SGB municipal susceptibility maps, harmonized into one national base (Faccin, 2026, [cartas-suscetibilidade-sgb](https://github.com/carolinafaccin/cartas-suscetibilidade-sgb)). Only the two processes mapped with ordinal classes (high, medium, low) everywhere are used: **flood** (833 municipalities; one more mixes classed and unclassed sheets and is left out) and **landslide** (*movimento de massa*, 839). "High susceptibility" is the high class of each map. Flash floods and debris flows are mapped only as susceptible or not and are left out.
+1. **Susceptibility.** The SGB municipal susceptibility maps, harmonized into one national base (Faccin, 2026, [sgb-susceptibility-br](https://github.com/carolinafaccin/sgb-susceptibility-br)). Only the two processes mapped with ordinal classes (high, medium, low) everywhere are used: **flood** (833 municipalities; one more mixes classed and unclassed sheets and is left out) and **landslide** (*movimento de massa*, 839). "High susceptibility" is the high class of each map. Flash floods and debris flows are mapped only as susceptible or not and are left out.
 2. **Population.** The census population of each census tract placed on its addresses (CNEFE), for 2010 and 2022: the points behind the [BrazilPop](https://doi.org/10.5281/zenodo.22918300) grids (Possantti & Faccin, 2026). Each point carries the number of residents it stands for.
 3. **Overlay.** Municipality by municipality, the points inside the municipal boundary (IBGE 2024, the same boundary for both years) are summed, and so are the points inside the high-susceptibility polygons of each process. A point inside two overlapping polygons of the same process counts once.
 4. **Comparison.** For each municipality and process: population inside high-susceptibility areas in 2010 and 2022, its change, and the change in the rest of the municipality.
@@ -49,9 +58,10 @@ flowchart LR
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp config/config.local.json.example config/config.local.json   # set the three folders
-python pipeline.py                     # tables + figures + README images
+python pipeline.py                     # tables + figures + case studies + README images
 python pipeline.py --only tables --uf RS SC   # recompute some states
 python pipeline.py --only figures      # redraw the figures
+python pipeline.py --only cases        # the four case studies and docs/cases.md
 pytest
 ```
 
@@ -59,7 +69,7 @@ pytest
 
 | Key | Purpose |
 |---|---|
-| `sources_dir` | Shared raw-data catalog. Reads the harmonized SGB base from `faccin_zenodo/cartas-suscetibilidade-sgb/` (the files of the Zenodo record: `suscetibilidade_<tema>_<UF>.parquet`, `municipios.csv` and `malha_municipal_ibge_2024.parquet`) |
+| `sources_dir` | Shared raw-data catalog. Reads the harmonized SGB base from `faccin_zenodo/cartas-suscetibilidade-sgb/` (the files of the Zenodo record: `suscetibilidade_<tema>_<UF>.parquet`, `municipios.csv` and `malha_municipal_ibge_2024.parquet`) and, for the Porto Alegre case, the May 2024 flood database from `possantti/cheias_rhguaiba_2024/v1.4/t0/` |
 | `outputs_dir` | Outputs go to `outputs_dir/growing-into-risk-br/`: `tables/` and `figures/` |
 | `population_dir` | Population points, one folder per census year: `<year>/pontos_uf=<IBGE state code>.parquet` with `lon`, `lat` (SIRGAS 2000) and `w_pes` (residents) |
 
@@ -73,13 +83,15 @@ The population points are not distributed with this repository; the BrazilPop gr
 | `tables/population_long.csv` | The same counts in long format (`cd_mun`, `year`, `process`, `population`; `total` = whole municipality) |
 | `tables/summary.csv` | Totals for all mapped municipalities, by process |
 | `tables/growth_by_state.csv` | Growth inside and outside high-susceptibility areas, by state |
-| `figures/*.png` | The figures above |
+| `tables/cases/` | Case studies: the municipality and state tables, the five largest gains in the state, the hexagon grid (`*_hexagons.parquet`) and, for Porto Alegre, the crossing with the May 2024 flood |
+| `figures/*.png` | The figures above and the case maps (`case_*.png`) |
 
 ## Data and credits
 
 - **Susceptibility maps:** Serviço Geológico do Brasil (SGB/CPRM), municipal susceptibility maps to gravitational mass movements and floods. Each map has its own authors, listed with the recommended citation in `cartas.csv` of the harmonized base.
-- **Harmonized base:** Faccin, C. R. (2026). Cartas municipais de suscetibilidade do SGB harmonizadas para o Brasil. Zenodo. [doi:10.5281/zenodo.23417168](https://doi.org/10.5281/zenodo.23417168) (data restricted for now; the code is open at [cartas-suscetibilidade-sgb](https://github.com/carolinafaccin/cartas-suscetibilidade-sgb)).
+- **Harmonized base:** Faccin, C. R. (2026). Cartas municipais de suscetibilidade do SGB harmonizadas para o Brasil. Zenodo. [doi:10.5281/zenodo.23417168](https://doi.org/10.5281/zenodo.23417168), built with [sgb-susceptibility-br](https://github.com/carolinafaccin/sgb-susceptibility-br).
 - **Population:** IBGE, 2010 and 2022 censuses and the national address register (CNEFE); BrazilPop (Possantti & Faccin, 2026), [doi:10.5281/zenodo.22918300](https://doi.org/10.5281/zenodo.22918300).
+- **Flood of May 2024 (Porto Alegre case):** Possantti, I. et al. (2024), database of the May 2024 flood in the Guaíba hydrographic region, v1.4; layer of the flood observed on 6 May 2024 (Planet and SkySat).
 - **Boundaries:** IBGE, municipal boundaries 2024.
 
 ## License

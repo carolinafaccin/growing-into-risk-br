@@ -32,7 +32,7 @@ def _legend(fig, handles, x, y, title=None, **kw):
 
 
 def classify(w):
-    """declined / grew slower than the rest of the municipality / grew faster (None: nobody in high areas)."""
+    """declined / grew slower than the rest of the municipality / grew faster (None: nobody in high-susceptibility areas)."""
     out10 = w.mun_pop_2010 - w.pop_2010
     out22 = w.mun_pop_2022 - w.pop_2022
     inside = np.where(w.pop_2010 > 0, w.pop_2022 / w.pop_2010.where(w.pop_2010 > 0), np.inf)
@@ -173,7 +173,7 @@ def inside_outside(w, out, min_people=1_000):
                   Line2D([], [], marker="o", ls="", color=style.SAGE_D, markersize=7, label="Rest of the municipality")],
             0.035, 1 - (HEAD - 0.05) / H, ncol=2, columnspacing=1.6)
     style.header(fig, "Population growth inside and outside high-susceptibility areas",
-                 f"Mapped municipalities, by state (states with at least {_fmt(min_people)} people in high areas in 2010).")
+                 f"Mapped municipalities, by state (states with at least {_fmt(min_people)} people in high-susceptibility areas in 2010).")
     style.footer(fig)
     style.save(fig, out)
 

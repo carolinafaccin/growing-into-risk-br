@@ -78,7 +78,7 @@ def wide(long, municipalities):
     t.columns = [f"pop_{c}" for c in t.columns]
     t = t.reset_index()
     tot = t[t.process == "total"].drop(columns="process").set_index("cd_mun").add_prefix("mun_")
-    # every municipality mapped for the process; one with no point inside its high areas gets zero
+    # every municipality mapped for the process; one with no point inside its high-susceptibility areas gets zero
     mapped = pd.concat(pd.DataFrame({"cd_mun": municipalities.loc[municipalities[f"{p}_esquema"] == "ordinal", "cd_mun"],
                                      "process": p}) for p in PROCESSES)
     hz = mapped.merge(t[t.process != "total"], on=["cd_mun", "process"], how="left").join(tot, on="cd_mun")
