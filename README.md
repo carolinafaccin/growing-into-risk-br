@@ -1,8 +1,12 @@
 # GROWING-INTO-RISK-BR
 
-**Did Brazilian cities grow into the areas most susceptible to floods and landslides?** A reproducible analysis of how many people lived in the high-susceptibility areas of the Brazilian Geological Survey (SGB) maps in the 2010 and 2022 censuses, in every municipality with a map.
+**Did Brazilian cities grow into the areas most susceptible to floods and landslides?**
 
-The SGB has mapped flood and landslide susceptibility in 839 municipalities. This repository crosses those maps with the census population placed on census addresses, for 2010 and 2022, and asks whether the population inside the high-susceptibility areas grew faster or slower than in the rest of the same municipality. A *high-susceptibility area* is the part of a municipality that the SGB map classifies as high susceptibility to flooding or to landslides; it says where the terrain is prone to the process, not where a disaster happened.
+A reproducible analysis of how many people lived in the high-susceptibility areas of the Brazilian Geological Survey (SGB) maps in the 2010 and 2022 censuses, in every municipality with a map.
+
+The SGB has mapped flood and landslide susceptibility in 839 municipalities. This repository crosses those maps with the census population placed on census addresses, for 2010 and 2022, and asks whether the population inside the high-susceptibility areas grew faster or slower than in the rest of the same municipality.
+
+A *high-susceptibility area* is the part of a municipality that the SGB map classifies as high susceptibility to flooding or to landslides; it says where the terrain is prone to the process, not where a disaster happened.
 
 ## Key results
 
